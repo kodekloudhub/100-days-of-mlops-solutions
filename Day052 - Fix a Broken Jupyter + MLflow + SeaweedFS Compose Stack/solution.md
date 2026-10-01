@@ -37,7 +37,7 @@ Open `/root/code/ml-dev/docker-compose.yml` in the VS Code editor. The two probl
 Update the `seaweedfs` service's `ports` block so host `9000` maps to container `8333` (S3 API) and host `9001` maps to container `8888` (Filer UI):
 ```yaml
   seaweedfs:
-    image: chrislusf/seaweedfs:4.22
+    image: chrislusf/seaweedfs:4.48
     container_name: ml-seaweedfs
     ports:
       - "9000:8333"
