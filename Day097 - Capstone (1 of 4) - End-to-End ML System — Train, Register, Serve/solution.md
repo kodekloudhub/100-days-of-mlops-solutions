@@ -22,7 +22,7 @@ The reference `train.py` reads the dataset from the SeaweedFS `data` bucket, tra
 cd /root/code
 python3 train.py
 ```
-It prints the new run id. Click the **SeaweedFS Filer** button → `/buckets/mlflow-artifacts/` now holds a run's `model/` directory (`MLmodel` + `model.pkl` + `conda.yaml`).
+It prints the new run id. Click the **SeaweedFS Filer** button → `/buckets/mlflow-artifacts/` now holds the run's logged model under `<experiment-id>/models/m-<model-id>/artifacts/` (`MLmodel`, `model.pkl`, `conda.yaml`), alongside the training plots that autologging records for the run.
 
 ##### 3. Register + promote — complete and run `register.py`.
 `register.py` already looks up the latest run in `fraud-detection`; author the `TODO` so it registers that run as `fraud-detector` and moves the `production` alias onto the new version. Add these two lines where the `TODO` is:

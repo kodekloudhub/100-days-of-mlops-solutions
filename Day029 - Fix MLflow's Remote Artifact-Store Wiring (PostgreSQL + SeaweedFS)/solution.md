@@ -63,10 +63,10 @@ python3 /root/code/log_test_run.py
 Output: `test-remote run logged successfully`.
 
 ##### 7. Verify in the MLflow UI.
-Refresh the **MLflow UI** tab. Open **Experiments → test-remote** — one or more runs are listed. Click the latest `remote-smoke-test` run; the **Artifacts** panel now shows a `model/` directory with the logged files.
+Refresh the **MLflow UI** tab. Open **Experiments → test-remote** — one or more runs are listed. Click the latest `remote-smoke-test` run; its logged model, `model`, is listed on the run page. Open it to view the model's files.
 
 ##### 8. Verify in the SeaweedFS Filer.
-Open the **SeaweedFS Filer** tab and navigate to `/buckets/mlflow-artifacts/`. Drill into the experiment / run / `model/` path — `MLmodel`, `model.pkl`, `conda.yaml`, etc. are present.
+Open the **SeaweedFS Filer** tab and navigate to `/buckets/mlflow-artifacts/`. MLflow stores each logged model under `<experiment-id>/models/m-<model-id>/artifacts/`; drill into that path to find `MLmodel`, `model.skops`, `conda.yaml`, and the environment files. (MLflow 3 serializes scikit-learn models as `model.skops` by default.)
 
 Or list from the terminal:
 ```

@@ -39,7 +39,7 @@ Change `runid` to `run_id`:
 Click **Save**.
 
 ##### 4. Submit again — the run starts and `train` fails on the MLflow DNS.
-Back to Workflows → **+ Submit New Workflow → From Template → fraud-training-pipeline → + Submit**. The workflow is created this time and runs. The `train` node fails; its log ends with something like:
+Back to Workflows → **+ Submit New Workflow → From Template → fraud-training-pipeline → + Submit**. The workflow is created this time and runs. The `train` step first installs its Python dependencies, then retries the MLflow connection several times before giving up, so allow a few minutes before the node turns red. Its log ends with something like:
 ```
 HTTPConnectionPool(host='mlflow.default.svc.cluster.local', port=5000):
   Max retries exceeded ... Name or service not known

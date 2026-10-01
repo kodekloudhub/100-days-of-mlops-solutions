@@ -65,7 +65,7 @@ dvc stage add -n evaluate \
 ```
 dvc repro
 ```
-DVC executes every stage in order, regenerates `dvc.lock`, and produces the model, metrics, and report files. You should see five stages reach completion.
+DVC skips `ingest` and `validate`, which already completed during the failed run in step 1 and whose inputs have not changed, then runs `preprocess`, `train`, and `evaluate`. It regenerates `dvc.lock` and produces the model, metrics, and report files.
 
 ##### 6. Push artefacts to the SeaweedFS remote.
 The remote is pre-configured in `.dvc/config`. Push the cache so the bucket holds every tracked artefact:

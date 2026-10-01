@@ -63,7 +63,7 @@ On the template detail page click **+ Submit** (top-right). In the `estimators_l
 - The DAG shows parallel `train-variant` pods.
 - The pods for valid entries turn green.
 - The pod for the bad entry turns red — click its Logs drawer to read the validation error.
-- The `pick-best` reducer stays grey (Omitted); workflow phase: `Failed`.
+- The `pick-best` reducer never runs: because one branch failed, Argo does not start the fan-in step group, so no `pick-best` node appears on the graph. Workflow phase: `Failed`.
 
 ##### 6. Submission 2 — clean list.
 Back on the template detail page click **+ Submit** again. Set `estimators_list` to three valid positive integers and click **+ Submit**. All `train-variant` branches run in parallel and turn green; `pick-best` fires once they complete; workflow phase: `Succeeded`.
@@ -91,7 +91,7 @@ for w in sorted(body.get('items', []),
     print(f\"{name}  wf={phase}  trains={train_phases}  pick_best={pb_phase}\")
 "
 ```
-The output shows two runs — the bad-list one with a mix of `Succeeded`/`Failed` train phases + `pick_best=Omitted` + workflow `Failed`, and the clean one with three `Succeeded` trains + `pick_best=Succeeded` + workflow `Succeeded`.
+The output shows two runs — the bad-list one with a mix of `Succeeded`/`Failed` train phases + `pick_best=-` (no reducer node was created) + workflow `Failed`, and the clean one with three `Succeeded` trains + `pick_best=Succeeded` + workflow `Succeeded`.
 
 #### References
 
