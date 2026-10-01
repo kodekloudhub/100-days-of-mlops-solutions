@@ -12,7 +12,7 @@ Move into the project and try to push so the current problem is visible.
 cd /root/code/fraud-detection
 dvc push
 ```
-DVC reports that no default remote is configured. The first issue is the missing default. Once that is set, subsequent pushes will reveal a connection error against `:9999` and then a `NoSuchBucket` error against `dvc-wrong-bucket`.
+DVC reports that no default remote is configured. The first issue is the missing default. Once that is set, the next push fails with a connection error against `:9999`. Fixing the endpoint makes `dvc push` succeed — but the remote URL still names `dvc-wrong-bucket`, so the data lands in a newly created bucket of that name instead of `dvc-storage`. A wrong bucket name does not always fail loudly, which is why the last step confirms where the data actually landed.
 
 ##### 2. Inspect the existing configuration.
 ```
@@ -47,6 +47,8 @@ dvc push
 
 ##### 7. Verify in the SeaweedFS Filer UI.
 Click the **SeaweedFS Filer** button at the top of the lab. Navigate to `/buckets/dvc-storage/` — a `files/` folder should now contain the pushed object under the `md5/<2-char-prefix>/<remaining-hash>` layout.
+
+If you pushed before correcting the bucket name, `/buckets/` also lists a stray `dvc-wrong-bucket` holding that earlier push — that is the silent failure from step 1, and it can be left as is.
 
 The same can be confirmed from the terminal:
 ```
