@@ -35,6 +35,12 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 model = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)
 ```
+
+pass `skops_trusted_types=["sklearn.tree._tree.Tree"]` to log_model
+```python
+mlflow.sklearn.log_model(model, name="model", skops_trusted_types=["sklearn.tree._tree.Tree"])
+```
+
 The rest of the script is already correct; save the file without touching anything else.
 
 ##### 5. Re-run the probe.
